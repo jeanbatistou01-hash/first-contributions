@@ -1,0 +1,676 @@
+{% comment %}
+  ASICS Gel-NYC – Custom product section
+  Template suffix: gel-nyc
+  Thème: Horizon (unpublished)
+{% endcomment %}
+
+<style>
+/* ══ Design tokens ══════════════════════════════════════════════ */
+.gn-page{
+  --bg:#F3EFE7;--surface:#fff;--s2:#EDE9DF;--s3:#E4DFD4;
+  --t:#1C1917;--t2:#78716C;--t3:#A8A29E;
+  --a:#2D5A3F;--abg:#E5EEEA;--at:#1A3A27;
+  --b:#D4CEC4;--b2:#BBB5AB;
+  --sel:#1C1917;--selt:#F3EFE7;
+  --ubg:#EDE9DF;--ut:#A8A29E;
+  --pfbg:#1C1917;--pft:#F3EFE7;--pft2:#78716C;--pfbr:rgba(255,255,255,.07);
+  --sh1:0 1px 3px rgba(28,25,23,.06),0 2px 8px rgba(28,25,23,.04);
+  --sh2:0 4px 16px rgba(28,25,23,.10);
+  --sh3:0 12px 40px rgba(28,25,23,.14);
+  --r:4px;--rl:12px;
+  font-family:'Arial Narrow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--t);
+  -webkit-font-smoothing:antialiased;
+}
+@media(prefers-color-scheme:dark){.gn-page{
+  --bg:#0F0D0C;--surface:#1C1917;--s2:#292524;--s3:#352F2C;
+  --t:#F3EFE7;--t2:#A8A29E;--t3:#78716C;
+  --a:#4C8A64;--abg:#182A1F;--at:#8BC9A2;
+  --b:#2C2925;--b2:#3D3935;--sel:#F3EFE7;--selt:#1C1917;
+  --ubg:#1E1B19;--ut:#5A5550;--pfbg:#0F0D0C;
+  --sh1:0 1px 3px rgba(0,0,0,.4);--sh2:0 4px 16px rgba(0,0,0,.5);--sh3:0 12px 40px rgba(0,0,0,.6);
+}}
+/* ── Reset ── */
+.gn-page *,.gn-page *::before,.gn-page *::after{box-sizing:border-box;margin:0;padding:0}
+.gn-page a{text-decoration:none;color:inherit}
+.gn-page button{font-family:inherit;cursor:pointer}
+/* ── Announce bar ── */
+.gn-ann{
+  background:var(--pfbg);color:var(--pft);
+  font-size:12px;font-weight:500;letter-spacing:.08em;
+  text-align:center;padding:9px 16px;
+}
+.gn-ann span{opacity:.5;margin:0 10px}
+/* ── Product grid ── */
+.gn-prod{
+  display:grid;grid-template-columns:54% 46%;
+  max-width:1380px;margin:0 auto;
+  padding:40px 40px 64px;gap:56px;
+}
+/* ── Gallery ── */
+.gn-gallery{
+  display:grid;grid-template-columns:80px 1fr;gap:14px;
+  position:sticky;top:20px;align-self:start;
+}
+.gn-thumbs{display:flex;flex-direction:column;gap:9px}
+.gn-thumb{
+  width:80px;height:80px;border-radius:var(--rl);
+  border:1.5px solid var(--b);overflow:hidden;cursor:pointer;
+  background:var(--surface);opacity:.55;
+  transition:opacity .2s,border-color .2s;padding:0;
+}
+.gn-thumb:hover,.gn-thumb.on{opacity:1;border-color:var(--t)}
+.gn-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gn-main-img{
+  aspect-ratio:1/1;border-radius:var(--rl);
+  overflow:hidden;background:var(--surface);box-shadow:var(--sh1);
+}
+.gn-main-img img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+/* ── Info panel ── */
+.gn-pi{padding-top:6px}
+.gn-brand{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.gn-name{
+  font-size:clamp(48px,5.5vw,72px);font-weight:900;
+  letter-spacing:-.05em;line-height:.9;text-transform:uppercase;margin-bottom:10px;
+}
+.gn-sub{font-size:14px;color:var(--t2);margin-bottom:6px}
+.gn-price{font-size:30px;font-weight:800;letter-spacing:-.04em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.gn-stars{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);margin-bottom:28px}
+.gn-stars .s{color:#B45309;font-size:14px}
+.gn-sep{height:1px;background:var(--b);margin:20px 0}
+.gn-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t2);display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+/* ── Sizes ── */
+.gn-sz{margin-bottom:22px}
+.gn-sg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.gn-sb{
+  height:44px;border-radius:var(--r);border:1.5px solid var(--b);
+  background:var(--surface);color:var(--t);font-size:13px;font-weight:600;
+  transition:all .15s;font-variant-numeric:tabular-nums;position:relative;overflow:hidden;
+}
+.gn-sb:hover:not(.off):not(.on){border-color:var(--t);background:var(--s2)}
+.gn-sb.on{background:var(--sel);color:var(--selt);border-color:var(--sel)}
+.gn-sb.off{background:var(--ubg);color:var(--ut);cursor:not-allowed}
+.gn-sb.off::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent calc(50% - .8px),var(--b) calc(50% - .8px),var(--b) calc(50% + .8px),transparent calc(50% + .8px));
+}
+/* ── CTA ── */
+.gn-add{
+  width:100%;height:54px;border-radius:var(--r);border:none;
+  background:var(--t);color:var(--bg);font-size:13px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:background .2s,transform .1s,box-shadow .2s;margin-bottom:10px;
+}
+.gn-add:hover:not(:disabled){background:var(--a);transform:translateY(-1px);box-shadow:var(--sh2)}
+.gn-add:active{transform:translateY(0)}
+.gn-add:disabled{opacity:.6;cursor:not-allowed}
+.gn-wish{
+  width:100%;height:44px;border-radius:var(--r);border:1.5px solid var(--b);
+  background:transparent;color:var(--t2);font-size:13px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .15s;margin-bottom:24px;
+}
+.gn-wish:hover{border-color:var(--t);color:var(--t)}
+/* ── Trust ── */
+.gn-trust{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--b);border:1px solid var(--b);
+  border-radius:var(--rl);overflow:hidden;margin-bottom:24px;
+}
+.gn-trust-i{background:var(--surface);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.gn-trust-i svg{color:var(--a)}
+.gn-trust-i b{font-size:12px;font-weight:700;color:var(--t);line-height:1.2}
+.gn-trust-i span{font-size:11px;color:var(--t2);line-height:1.35}
+.gn-desc{font-size:14px;color:var(--t2);line-height:1.7}
+/* ── Below fold ── */
+.gn-fold{max-width:1380px;margin:0 auto;padding:0 40px 80px}
+.gn-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--t3);display:flex;align-items:center;gap:14px;margin-bottom:32px;
+}
+.gn-eyebrow::after{content:'';flex:1;height:1px;background:var(--b)}
+/* ── Points Forts ── */
+.gn-pf{background:var(--pfbg);border-radius:var(--rl);overflow:hidden;margin-bottom:56px}
+.gn-pf-hdr{padding:40px 48px 0;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.gn-pf-heading{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase;color:var(--pft);line-height:.95}
+.gn-pf-heading em{display:block;font-style:normal;-webkit-text-stroke:1px var(--pft2);color:transparent}
+.gn-pf-count{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pft2);padding-bottom:4px}
+.gn-pf-row{
+  display:grid;grid-template-columns:96px 1px 1fr;
+  border-top:1px solid var(--pfbr);padding:28px 48px;
+  opacity:0;transform:translateX(-16px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.gn-pf-row.vis{opacity:1;transform:translateX(0)}
+.gn-pf-num{font-size:56px;font-weight:900;font-variant-numeric:tabular-nums;color:transparent;-webkit-text-stroke:1px var(--pft2);opacity:.3;transition:opacity .2s;line-height:1}
+.gn-pf-row:hover .gn-pf-num{opacity:.7}
+.gn-pf-div{width:1px;background:var(--pfbr);align-self:stretch;margin:0 32px}
+.gn-pf-content{display:flex;align-items:flex-start;gap:16px;padding-top:6px}
+.gn-pf-ico{width:36px;height:36px;border-radius:8px;background:var(--a);display:grid;place-items:center;color:#fff;flex-shrink:0}
+.gn-pf-title{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--pft);margin-bottom:6px;text-transform:uppercase}
+.gn-pf-desc{font-size:13px;color:var(--pft2);line-height:1.65;max-width:520px}
+/* ── Divider ── */
+.gn-dv{height:1px;background:var(--b);margin:0 0 56px}
+/* ── Accordions ── */
+.gn-det{margin-bottom:56px}
+.gn-acc{border:1px solid var(--b);border-radius:var(--rl);overflow:hidden;margin-bottom:8px}
+.gn-acc-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;background:var(--surface);border:none;text-align:left;
+  transition:background .15s;
+}
+.gn-acc-btn:hover{background:var(--s2)}
+.gn-acc-btn[aria-expanded="true"]{background:var(--s2)}
+.gn-acc-l{display:flex;align-items:center;gap:14px}
+.gn-acc-ico{width:32px;height:32px;border-radius:8px;background:var(--s2);display:grid;place-items:center;color:var(--t2);flex-shrink:0}
+.gn-acc-btn[aria-expanded="true"] .gn-acc-ico{background:var(--abg);color:var(--a)}
+.gn-acc-title{font-size:14px;font-weight:700;color:var(--t);margin-bottom:2px}
+.gn-acc-sub{font-size:12px;color:var(--t3)}
+.gn-acc-chev{color:var(--t3);flex-shrink:0;transition:transform .3s}
+.gn-acc-btn[aria-expanded="true"] .gn-acc-chev{transform:rotate(180deg)}
+.gn-acc-body{height:0;overflow:hidden;transition:height .35s cubic-bezier(.4,0,.2,1)}
+.gn-acc-in{padding:0 20px 20px}
+/* ── Spec table ── */
+.gn-spec{border-top:1px solid var(--b);margin-top:4px}
+.gn-spec-r{display:grid;grid-template-columns:44% 56%;border-bottom:1px solid var(--b)}
+.gn-spec-k{padding:11px 12px;font-size:12px;font-weight:600;color:var(--t2);background:var(--s2)}
+.gn-spec-v{padding:11px 12px;font-size:13px;color:var(--t)}
+/* ── Size table ── */
+.gn-stbl-w{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gn-stbl{width:100%;border-collapse:collapse;font-size:13px;text-align:center;min-width:360px}
+.gn-stbl th{background:var(--t);color:var(--bg);padding:10px 8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gn-stbl td{padding:9px 8px;border-bottom:1px solid var(--b);font-variant-numeric:tabular-nums}
+.gn-stbl tr:nth-child(even) td{background:var(--s2)}
+/* ── Livraison ── */
+.gn-liv{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.gn-liv-i{display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--s2);border-radius:var(--r)}
+.gn-liv-ico{width:34px;height:34px;border-radius:8px;background:var(--abg);display:grid;place-items:center;color:var(--a);flex-shrink:0}
+.gn-liv-t{font-size:13px;color:var(--t2);line-height:1.5}
+.gn-liv-t b{display:block;font-size:13px;font-weight:700;color:var(--t);margin-bottom:2px}
+/* ── Reviews ── */
+.gn-rev-top{display:flex;align-items:flex-start;gap:40px;margin-bottom:32px}
+.gn-rev-score{text-align:center;flex-shrink:0}
+.gn-rev-big{font-size:56px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.gn-rev-s{color:#B45309;font-size:18px;letter-spacing:.06em}
+.gn-rev-cnt{font-size:12px;color:var(--t3);margin-top:4px}
+.gn-rev-bar-div{width:1px;background:var(--b);align-self:stretch}
+.gn-rev-bars{flex:1;display:flex;flex-direction:column;gap:7px}
+.gn-rbar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--t2)}
+.gn-rbar-n{width:8px;text-align:right;font-weight:600;flex-shrink:0}
+.gn-rbar-t{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.gn-rbar-f{height:100%;background:var(--a);border-radius:3px;width:0;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.gn-rbar-p{width:28px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.gn-rev-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gn-rev-card{background:var(--surface);border:1px solid var(--b);border-radius:var(--rl);padding:20px;box-shadow:var(--sh1)}
+.gn-rev-st{color:#B45309;font-size:13px;margin-bottom:8px}
+.gn-rev-txt{font-size:13px;color:var(--t2);line-height:1.65;font-style:italic;margin-bottom:12px}
+.gn-rev-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--t3)}
+.gn-rev-auth{font-weight:700;color:var(--t)}
+/* ── Sticky footer ── */
+.gn-sf{
+  position:fixed;bottom:0;left:0;right:0;z-index:90;
+  background:var(--pfbg);padding:12px 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  box-shadow:0 -4px 24px rgba(0,0,0,.18);
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.gn-sf.show{transform:translateY(0)}
+.gn-sf-info{display:flex;align-items:center;gap:24px}
+.gn-sf-name{font-size:16px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;color:var(--pft)}
+.gn-sf-size{font-size:12px;color:var(--pft2);margin-top:2px}
+.gn-sf-price{font-size:20px;font-weight:800;letter-spacing:-.04em;color:var(--pft);font-variant-numeric:tabular-nums}
+.gn-sf-add{
+  height:46px;padding:0 28px;border-radius:var(--r);border:none;
+  background:var(--a);color:#fff;font-size:12px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  transition:background .2s,transform .1s;flex-shrink:0;font-family:inherit;cursor:pointer;
+}
+.gn-sf-add:hover{background:#1A3A27;transform:translateY(-1px)}
+/* ── Responsive ── */
+@media(max-width:900px){
+  .gn-prod{grid-template-columns:1fr;gap:28px;padding:20px 20px 48px}
+  .gn-gallery{position:static}
+  .gn-fold{padding:0 20px 60px}
+  .gn-pf-row{grid-template-columns:64px 1px 1fr;padding:20px 24px}
+  .gn-pf-hdr{padding:24px 24px 0}
+  .gn-pf-div{margin:0 16px}
+  .gn-pf-num{font-size:36px}
+  .gn-rev-top{flex-direction:column;gap:20px}
+  .gn-rev-bar-div{display:none}
+  .gn-rev-cards{grid-template-columns:1fr}
+  .gn-trust{grid-template-columns:1fr;gap:0}
+  .gn-sf{padding:12px 20px}
+  .gn-sg{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+
+<div class="gn-page">
+
+<!-- Announce bar -->
+<div class="gn-ann">
+  Expédition offerte dès 80€
+  <span>·</span>
+  Retours 30 jours gratuits
+  <span>·</span>
+  100% Authentique garanti
+</div>
+
+<!-- Product hero -->
+<section class="gn-prod">
+
+  <!-- Gallery -->
+  <div class="gn-gallery">
+    <div class="gn-thumbs" id="gnThumbs">
+      {% for image in product.images %}
+        <button class="gn-thumb {% if forloop.first %}on{% endif %}"
+                data-full="{{ image | image_url: width: 1000 }}"
+                aria-label="{{ image.alt | default: product.title }}">
+          <img src="{{ image | image_url: width: 160, height: 160, crop: 'center' }}"
+               alt="{{ image.alt | default: product.title }}"
+               loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+        </button>
+      {% endfor %}
+    </div>
+    <div class="gn-main-img">
+      <img id="gnMainImg"
+           src="{{ product.featured_image | image_url: width: 1000 }}"
+           alt="{{ product.title }}"
+           loading="eager">
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="gn-pi">
+    <p class="gn-brand">{{ product.vendor }} · Gel-NYC Series</p>
+    <h1 class="gn-name">{{ product.title }}</h1>
+    <p class="gn-sub">Sneakers trail urban unisexes</p>
+    <p class="gn-price">{{ product.price | money }}</p>
+    <div class="gn-stars">
+      <span class="s">★★★★★</span>
+      <span>127 avis vérifiés</span>
+    </div>
+
+    <div class="gn-sep"></div>
+
+    <!-- Size picker -->
+    <div class="gn-sz">
+      <div class="gn-lbl">
+        Taille (EU)
+        <button id="gnSzGuide" style="font-size:12px;color:var(--t2);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit">Guide des tailles</button>
+      </div>
+      <div class="gn-sg" id="gnSgrid">
+        {% for variant in product.variants %}
+          <button type="button"
+                  class="gn-sb {% unless variant.available %}off{% endunless %}"
+                  data-variant-id="{{ variant.id }}"
+                  data-title="{{ variant.title }}"
+                  {% unless variant.available %}disabled aria-label="{{ variant.title }} — Indisponible"{% else %}aria-label="{{ variant.title }}"{% endunless %}>
+            {{ variant.title | remove: 'EU ' }}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="gn-sep"></div>
+
+    <!-- Add to cart -->
+    <button class="gn-add" id="gnAddBtn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Ajouter au panier
+    </button>
+    <button class="gn-wish" id="gnWishBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      Ajouter aux favoris
+    </button>
+
+    <!-- Trust strip -->
+    <div class="gn-trust">
+      <div class="gn-trust-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <b>7–14 jours</b><span>Livraison rapide</span>
+      </div>
+      <div class="gn-trust-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+        <b>Retours 30 j</b><span>Gratuits</span>
+      </div>
+      <div class="gn-trust-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <b>100% Authentique</b><span>Garanti ASICS</span>
+      </div>
+    </div>
+
+    <p class="gn-desc">La GEL-NYC réinterprète les codes du running trail des années 2000 pour la ville d'aujourd'hui. Tige héritée de la GEL-NIMBUS 3, éléments décoratifs GEL-MC PLUS V, amorti GEL CUMULUS 16 — une pièce qui réconcilie performance technique et expression urbaine.</p>
+  </div>
+
+</section><!-- /gn-prod -->
+
+<!-- ══ BELOW FOLD ══════════════════════════════════════════════ -->
+<div class="gn-fold">
+
+  <!-- Points Forts -->
+  <section style="margin-bottom:56px">
+    <div class="gn-eyebrow">Points forts</div>
+    <div class="gn-pf" id="gnPf">
+      <div class="gn-pf-hdr">
+        <h2 class="gn-pf-heading">Pourquoi vous<br><em>allez l'adorer</em></h2>
+        <span class="gn-pf-count">5 raisons de la vouloir</span>
+      </div>
+      <div id="gnPfRows"></div>
+    </div>
+  </section>
+
+  <div class="gn-dv"></div>
+
+  <!-- Détails produit -->
+  <section class="gn-det">
+    <div class="gn-eyebrow">Détails produit</div>
+
+    <!-- Fiche technique -->
+    <div class="gn-acc">
+      <button class="gn-acc-btn" id="gnFicheBtn" aria-expanded="false" aria-controls="gnFicheBody">
+        <div class="gn-acc-l">
+          <div class="gn-acc-ico">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="gn-acc-title">Fiche technique</div>
+            <div class="gn-acc-sub">Référence · Matières · Technologies</div>
+          </div>
+        </div>
+        <svg class="gn-acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="gn-acc-body" id="gnFicheBody">
+        <div class="gn-acc-in">
+          <div class="gn-spec">
+            <div class="gn-spec-r"><div class="gn-spec-k">Référence</div><div class="gn-spec-v">1203A739-100</div></div>
+            <div class="gn-spec-r"><div class="gn-spec-k">Genre</div><div class="gn-spec-v">Unisexe</div></div>
+            <div class="gn-spec-r"><div class="gn-spec-k">Coloris</div><div class="gn-spec-v">Cream / Cream</div></div>
+            <div class="gn-spec-r"><div class="gn-spec-k">Type</div><div class="gn-spec-v">Sneakers lifestyle</div></div>
+            <div class="gn-spec-r"><div class="gn-spec-k">Inspiration tige</div><div class="gn-spec-v">GEL-NIMBUS 3 + GEL-MC PLUS V</div></div>
+            <div class="gn-spec-r"><div class="gn-spec-k">Semelle intermédiaire</div><div class="gn-spec-v">Mousses légères + GEL™</div></div>
+            <div class="gn-spec-r"><div class="gn-spec-k">Système semelle</div><div class="gn-spec-v">GEL-CUMULUS 16</div></div>
+            <div class="gn-spec-r"><div class="gn-spec-k">Largeur</div><div class="gn-spec-v">Standard</div></div>
+            <div class="gn-spec-r"><div class="gn-spec-k">Note clients</div><div class="gn-spec-v" style="color:#B45309">★★★★★ 4,8 / 5</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guide des tailles -->
+    <div class="gn-acc">
+      <button class="gn-acc-btn" id="gnTaillesBtn" aria-expanded="false" aria-controls="gnTaillesBody">
+        <div class="gn-acc-l">
+          <div class="gn-acc-ico">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+          </div>
+          <div>
+            <div class="gn-acc-title">Guide des tailles</div>
+            <div class="gn-acc-sub">EU · UK · US H · US F · CM</div>
+          </div>
+        </div>
+        <svg class="gn-acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="gn-acc-body" id="gnTaillesBody">
+        <div class="gn-acc-in">
+          <div class="gn-stbl-w"><table class="gn-stbl">
+            <thead><tr><th>EU</th><th>UK</th><th>US H</th><th>US F</th><th>CM</th></tr></thead>
+            <tbody>
+              <tr><td>35.5</td><td>3</td><td>4</td><td>5.5</td><td>22.5</td></tr>
+              <tr><td>36</td><td>3.5</td><td>4.5</td><td>5.5</td><td>23</td></tr>
+              <tr><td>37</td><td>4</td><td>5</td><td>6</td><td>23.5</td></tr>
+              <tr><td>37.5</td><td>4.5</td><td>5.5</td><td>6.5</td><td>24</td></tr>
+              <tr><td>38</td><td>5</td><td>6</td><td>7</td><td>24</td></tr>
+              <tr><td>39</td><td>5.5</td><td>6.5</td><td>7.5</td><td>24.5</td></tr>
+              <tr><td>39.5</td><td>6</td><td>7</td><td>8</td><td>25</td></tr>
+              <tr><td>40</td><td>6.5</td><td>7.5</td><td>8.5</td><td>25.5</td></tr>
+              <tr><td>40.5</td><td>7</td><td>8</td><td>9</td><td>26</td></tr>
+              <tr><td>41.5</td><td>7.5</td><td>8.5</td><td>9.5</td><td>26.5</td></tr>
+              <tr><td>42</td><td>8</td><td>9</td><td>10</td><td>27</td></tr>
+              <tr><td>42.5</td><td>8.5</td><td>9.5</td><td>10.5</td><td>27</td></tr>
+              <tr><td>43.5</td><td>9</td><td>10</td><td>11</td><td>28</td></tr>
+              <tr><td>44</td><td>9.5</td><td>10.5</td><td>11.5</td><td>28.5</td></tr>
+              <tr><td>44.5</td><td>10</td><td>11</td><td>12</td><td>29</td></tr>
+              <tr><td>45</td><td>10.5</td><td>11.5</td><td>12.5</td><td>29.5</td></tr>
+              <tr><td>46</td><td>11</td><td>12</td><td>13</td><td>30</td></tr>
+              <tr><td>46.5</td><td>11.5</td><td>12.5</td><td>13.5</td><td>30.5</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:12px;color:var(--t3);margin-top:12px">La Gel-NYC est unisexe et taille normalement. En cas de doute, prenez votre pointure habituelle.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Livraison & Retours -->
+    <div class="gn-acc">
+      <button class="gn-acc-btn" id="gnLivBtn" aria-expanded="false" aria-controls="gnLivBody">
+        <div class="gn-acc-l">
+          <div class="gn-acc-ico">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="gn-acc-title">Livraison & Retours</div>
+            <div class="gn-acc-sub">Expédition 7–14 j · Retours 30 j gratuits</div>
+          </div>
+        </div>
+        <svg class="gn-acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="gn-acc-body" id="gnLivBody">
+        <div class="gn-acc-in">
+          <div class="gn-liv">
+            <div class="gn-liv-i">
+              <div class="gn-liv-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+              <div class="gn-liv-t"><b>Livraison rapide</b>Expédition sous 7 à 14 jours ouvrés, dans la boîte d'origine.</div>
+            </div>
+            <div class="gn-liv-i">
+              <div class="gn-liv-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
+              <div class="gn-liv-t"><b>Retours gratuits 30 j</b>Retour sans frais, article non porté en boîte d'origine.</div>
+            </div>
+            <div class="gn-liv-i">
+              <div class="gn-liv-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div class="gn-liv-t"><b>100% Authentique</b>Sourcé auprès de revendeurs officiels ASICS.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gn-dv"></div>
+
+  <!-- Avis clients -->
+  <section id="gnRevSec">
+    <div class="gn-eyebrow">Avis clients</div>
+    <div class="gn-rev-top">
+      <div class="gn-rev-score">
+        <div class="gn-rev-big">4,8</div>
+        <div class="gn-rev-s">★★★★★</div>
+        <div class="gn-rev-cnt">127 avis vérifiés</div>
+      </div>
+      <div class="gn-rev-bar-div"></div>
+      <div class="gn-rev-bars">
+        <div class="gn-rbar"><span class="gn-rbar-n">5</span><div class="gn-rbar-t"><div class="gn-rbar-f" data-w="82"></div></div><span class="gn-rbar-p">82%</span></div>
+        <div class="gn-rbar"><span class="gn-rbar-n">4</span><div class="gn-rbar-t"><div class="gn-rbar-f" data-w="12"></div></div><span class="gn-rbar-p">12%</span></div>
+        <div class="gn-rbar"><span class="gn-rbar-n">3</span><div class="gn-rbar-t"><div class="gn-rbar-f" data-w="4"></div></div><span class="gn-rbar-p">4%</span></div>
+        <div class="gn-rbar"><span class="gn-rbar-n">2</span><div class="gn-rbar-t"><div class="gn-rbar-f" data-w="1"></div></div><span class="gn-rbar-p">1%</span></div>
+        <div class="gn-rbar"><span class="gn-rbar-n">1</span><div class="gn-rbar-t"><div class="gn-rbar-f" data-w="1"></div></div><span class="gn-rbar-p">1%</span></div>
+      </div>
+    </div>
+    <div class="gn-rev-cards">
+      <div class="gn-rev-card">
+        <div class="gn-rev-st">★★★★★</div>
+        <p class="gn-rev-txt">« Confort exceptionnel dès le premier port. La semelle GEL absorbe vraiment tout, je comprends enfin le buzz autour de ces chaussures. »</p>
+        <div class="gn-rev-meta"><span class="gn-rev-auth">Martin G.</span><span>Achat vérifié</span></div>
+      </div>
+      <div class="gn-rev-card">
+        <div class="gn-rev-st">★★★★★</div>
+        <p class="gn-rev-txt">« Une paire dont on ne veut plus se séparer. Le coloris Cream est absolument magnifique, pointure fidèle, qualité irréprochable. »</p>
+        <div class="gn-rev-meta"><span class="gn-rev-auth">Cécile Y.</span><span>Achat vérifié</span></div>
+      </div>
+      <div class="gn-rev-card">
+        <div class="gn-rev-st">★★★★★</div>
+        <p class="gn-rev-txt">« La silhouette est parfaite. Héritage trail dans chaque détail du design, tout en étant parfaitement portables au quotidien. »</p>
+        <div class="gn-rev-meta"><span class="gn-rev-auth">Charles A.</span><span>Achat vérifié</span></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /gn-fold -->
+
+<!-- Sticky footer -->
+<div class="gn-sf" id="gnSf">
+  <div class="gn-sf-info">
+    <div>
+      <div class="gn-sf-name">GEL-NYC</div>
+      <div class="gn-sf-size" id="gnSfSize">Sélectionnez une taille</div>
+    </div>
+    <div class="gn-sf-price">{{ product.price | money }}</div>
+  </div>
+  <button class="gn-sf-add" id="gnSfAdd">Ajouter au panier</button>
+</div>
+
+</div><!-- /gn-page -->
+
+<script>
+(function(){
+/* ── Gallery ── */
+const mainImg=document.getElementById('gnMainImg');
+document.querySelectorAll('.gn-thumb').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.gn-thumb').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    const newSrc=btn.dataset.full;
+    mainImg.style.opacity='.5';
+    mainImg.src=newSrc;
+    mainImg.onload=()=>{mainImg.style.opacity='1'};
+  });
+});
+
+/* ── Size picker + Cart ── */
+let selectedVariantId=null;
+const addBtn=document.getElementById('gnAddBtn');
+const sfAdd=document.getElementById('gnSfAdd');
+const sfSize=document.getElementById('gnSfSize');
+
+document.querySelectorAll('.gn-sb:not(.off)').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.gn-sb').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    selectedVariantId=btn.dataset.variantId;
+    const label=`Ajouter — EU ${btn.dataset.title||btn.textContent.trim()}`;
+    addBtn.innerHTML=`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>${label}`;
+    sfAdd.textContent=label;
+    sfSize.textContent=`Taille EU ${btn.textContent.trim()}`;
+  });
+});
+
+async function addToCart(variantId){
+  if(!variantId){
+    sfSize.textContent='Choisissez une taille';
+    document.getElementById('gnSgrid').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  addBtn.disabled=true; sfAdd.disabled=true;
+  addBtn.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Ajout en cours…';
+  try{
+    const r=await fetch('/cart/add.js',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:variantId,quantity:1})
+    });
+    if(r.ok){
+      addBtn.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Ajouté au panier';
+      sfAdd.textContent='✓ Ajouté';
+      setTimeout(()=>{
+        addBtn.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Ajouter au panier';
+        sfAdd.textContent='Ajouter au panier';
+        addBtn.disabled=false; sfAdd.disabled=false;
+      },2500);
+      // Update cart count in theme header if available
+      fetch('/cart.js').then(r=>r.json()).then(c=>{
+        const cnt=document.querySelector('.cart-count-bubble,.cart-link__bubble,[data-cart-count]');
+        if(cnt) cnt.textContent=c.item_count;
+      });
+    }else throw new Error();
+  }catch{
+    addBtn.innerHTML='Réessayer';
+    addBtn.disabled=false; sfAdd.disabled=false;
+    sfAdd.textContent='Réessayer';
+  }
+}
+
+addBtn.addEventListener('click',()=>addToCart(selectedVariantId));
+sfAdd.addEventListener('click',()=>addToCart(selectedVariantId));
+
+/* ── Size guide link ── */
+document.getElementById('gnSzGuide').addEventListener('click',()=>{
+  const btn=document.getElementById('gnTaillesBtn');
+  if(btn.getAttribute('aria-expanded')==='false') btn.click();
+  btn.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* ── Accordion ── */
+function initAcc(btnId,bodyId){
+  const btn=document.getElementById(btnId);
+  const body=document.getElementById(bodyId);
+  const inner=body.querySelector('.gn-acc-in');
+  btn.addEventListener('click',()=>{
+    const open=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',String(!open));
+    if(!open){body.style.height=inner.scrollHeight+'px';}
+    else{
+      body.style.height=body.scrollHeight+'px';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{body.style.height='0'}));
+    }
+  });
+  body.addEventListener('transitionend',()=>{
+    if(btn.getAttribute('aria-expanded')==='true') body.style.height='auto';
+  });
+}
+initAcc('gnFicheBtn','gnFicheBody');
+initAcc('gnTaillesBtn','gnTaillesBody');
+initAcc('gnLivBtn','gnLivBody');
+
+/* ── Points Forts ── */
+const PF=[
+  {n:'01',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',t:'Confort toute la journée',d:"La technologie GEL™ absorbe chaque impact du talon à l'avant-pied. Du matin au soir, vos pieds ne ressentent que du bien."},
+  {n:'02',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>',t:'Style intemporel',d:"Née des années 2000, toujours dans l'air du temps. La Gel-NYC se porte avec tout — jogging, jeans, tenue casual — et attire les regards sans chercher à le faire."},
+  {n:'03',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',t:'Qualité premium',d:"Matériaux sélectionnés, coutures renforcées, finitions millimétrées. Une chaussure construite pour durer qui conserve sa beauté portée après portée."},
+  {n:'04',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',t:'Polyvalence totale',d:"Du café du matin au dîner en soirée, la Gel-NYC s'adapte à toutes les occasions sans jamais forcer la note."},
+  {n:'05',ico:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',t:'Une paire qui fait envie',d:"Rare, recherchée, reconnue. La Gel-NYC est l'une des sneakers les plus désirées du moment."},
+];
+const pfRowsEl=document.getElementById('gnPfRows');
+PF.forEach((p,i)=>{
+  const row=document.createElement('div');
+  row.className='gn-pf-row';
+  row.style.transitionDelay=`${i*60}ms`;
+  row.innerHTML=`<span class="gn-pf-num">${p.n}</span><div class="gn-pf-div"></div><div class="gn-pf-content"><div class="gn-pf-ico">${p.ico}</div><div><div class="gn-pf-title">${p.t}</div><div class="gn-pf-desc">${p.d}</div></div></div>`;
+  pfRowsEl.appendChild(row);
+});
+
+/* ── Scroll observers ── */
+const pfObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:.15});
+document.querySelectorAll('.gn-pf-row').forEach(r=>pfObs.observe(r));
+
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.gn-rbar-f').forEach(f=>{f.style.width=f.dataset.w+'%'});
+      barObs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+const revSec=document.getElementById('gnRevSec');
+if(revSec) barObs.observe(revSec);
+
+/* ── Sticky footer ── */
+const sf=document.getElementById('gnSf');
+const addBtnObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{sf.classList.toggle('show',!e.isIntersecting)});
+},{threshold:.1});
+addBtnObs.observe(addBtn);
+
+})();
+</script>

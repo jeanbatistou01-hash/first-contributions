@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-gel-nyc",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

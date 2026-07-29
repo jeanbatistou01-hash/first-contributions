@@ -75,10 +75,25 @@
 }
 .gn-sub{font-size:14px;color:var(--t2);margin-bottom:6px}
 .gn-price{font-size:30px;font-weight:800;letter-spacing:-.04em;margin-bottom:8px;font-variant-numeric:tabular-nums}
-.gn-stars{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);margin-bottom:28px}
+.gn-stars{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);margin-bottom:16px}
 .gn-stars .s{color:#B45309;font-size:14px}
 .gn-sep{height:1px;background:var(--b);margin:20px 0}
 .gn-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t2);display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+/* ── Color swatches ── */
+.gn-col{margin-bottom:22px}
+.gn-col-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t2);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.gn-col-name{font-weight:400;letter-spacing:0;text-transform:none;color:var(--t)}
+.gn-cg{display:flex;gap:9px;flex-wrap:wrap}
+.gn-csw{
+  width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  border:2px solid transparent;
+  transition:transform .15s,box-shadow .15s;flex-shrink:0;
+  outline-offset:3px;
+}
+.gn-csw:hover{transform:scale(1.12);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--b2)}
+.gn-csw.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--t);pointer-events:none}
+.gn-csw svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 /* ── Sizes ── */
 .gn-sz{margin-bottom:22px}
 .gn-sg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
@@ -289,6 +304,31 @@
     <div class="gn-stars">
       <span class="s">★★★★★</span>
       <span>127 avis vérifiés</span>
+    </div>
+
+    <!-- Color swatches -->
+    {%- assign gel_colors = "Cream/Cream|C9C3B4|asics-gel-nyc,Black/Black|1B1918|asics-gel-nyc-black-black,Steel Grey|8A8F8A|asics-gel-nyc-steel-grey-carrier-grey,Storm Cloud|5A7AB5|asics-gel-nyc-storm-cloud-pure-silver,Oatmeal|D4C9B0|asics-gel-nyc-oatmeal-bisque,Grove/Olive|6B7A5E|asics-gel-nyc-grove-olive-canvas" | split: "," -%}
+    {%- assign current_color_label = "Cream / Cream" -%}
+    {%- for ci in gel_colors -%}
+      {%- assign cp = ci | split: "|" -%}
+      {%- if product.handle == cp[2] -%}{%- assign current_color_label = cp[0] -%}{%- endif -%}
+    {%- endfor -%}
+    <div class="gn-col">
+      <div class="gn-col-lbl">Couleur — <span class="gn-col-name">{{ current_color_label }}</span></div>
+      <div class="gn-cg">
+        {%- for ci in gel_colors -%}
+          {%- assign cp = ci | split: "|" -%}
+          <a href="/products/{{ cp[2] }}"
+             class="gn-csw{% if product.handle == cp[2] %} on{% endif %}"
+             style="background:#{{ cp[1] }}"
+             title="{{ cp[0] }}"
+             aria-label="{{ cp[0] }}{% if product.handle == cp[2] %} — sélectionné{% endif %}">
+            {%- if product.handle == cp[2] -%}
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      </div>
     </div>
 
     <div class="gn-sep"></div>
